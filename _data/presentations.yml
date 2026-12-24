@@ -1,5 +1,5 @@
 # CONFERENCES & PRESENTATIONS — newest first.
-# format: oral | poster
+# format: oral | panel | poster
 # presenter: true → you presented it (default true; set false for co-author only)
 # award: true     → won a presentation award (shown with a ribbon)
 # poster:  /assets/posters/file.pdf          → the poster PDF (Posters page)
@@ -10,8 +10,7 @@
   title: "Empowerment through Education: The Next Generation of Meteorologists"
   event: American Meteorological Society Annual Meeting, Presidential Session
   place: Denver, Colorado
-  format: oral
-  presenter: false
+  format: panel
 
 - authors: Acdan, J., Pfister, G., Gaubert, B., Thompson, L., Emmons, L., & Barsanti, K.
   date: January 2027

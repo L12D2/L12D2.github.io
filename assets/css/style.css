@@ -131,6 +131,7 @@ main { min-width: 0; overflow-wrap: anywhere; }
 .rows .meta { text-align: right; white-space: normal; }
 .rows--cols { columns: 2 320px; column-gap: 40px; border-top: 0; }
 .rows--cols li { break-inside: avoid; }
+.rows--cols .meta { flex: none; white-space: nowrap; }
 
 /* Shared labels and lists */
 .org { color: var(--accent); font-size: .9375rem; font-weight: 500; margin-top: 2px; }
@@ -179,7 +180,7 @@ main { min-width: 0; overflow-wrap: anywhere; }
 .talk__title { font-size: 1.05rem; margin-bottom: 4px; }
 .talk .muted { margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .fmt { background: var(--bg); color: var(--ink-2); border: 1px solid var(--line); }
-.fmt--oral { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.fmt--oral, .fmt--panel { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 .ribbon {
   display: inline-block; vertical-align: 3px; font: 600 .625rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
   padding: 4px 7px; border-radius: 4px; background: var(--warm); color: #fff;
@@ -260,8 +261,8 @@ main { min-width: 0; overflow-wrap: anywhere; }
   .grants li { grid-template-columns: 1fr auto; gap: 10px; padding: 14px; }
   .grants__amt { grid-column: 1 / -1; }
   .cards { grid-template-columns: 1fr; }
-  .rows li { flex-direction: column; gap: 2px; }
-  .rows .meta { text-align: left; }
+  .rows:not(.rows--cols) li { flex-direction: column; gap: 2px; }
+  .rows:not(.rows--cols) .meta { text-align: left; }
 }
 
 /* ── Print: the site doubles as a printable CV ────────────── */

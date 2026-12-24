@@ -12,6 +12,16 @@ intro: >
   are more than likely not going to be familiar with the breadth and depth
   of your work.
 ---
+<div class="resource-list">
+  <a href="{% link cv_failures.html %}">
+    <span class="resource-list__icon" aria-hidden="true">→</span>
+    <span>
+      <strong>CV of Failures</strong>
+      <span class="muted small">The applications, interviews, and rejections you won’t find on my CV.</span>
+    </span>
+  </a>
+</div>
+
 {%- comment -%} Edit the list in _data/resources.yml; put files in assets/resources/ {%- endcomment -%}
 {%- assign n = site.data.resources | size -%}
 {%- if n == 0 %}<p class="muted">Resources are coming soon.</p>{% else -%}

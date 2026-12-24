@@ -29,7 +29,7 @@
         <a href="{{ home }}#service">Service</a>
         <a href="{{ home }}#more">Skills &amp; More</a>
         <a href="{{ '/posters/' | relative_url }}"{% if page.url == '/posters/' %} aria-current="page"{% endif %}>Posters</a>
-        <a href="{{ '/resources/' | relative_url }}"{% if page.url == '/resources/' %} aria-current="page"{% endif %}>Resources</a>
+        <a href="{{ '/resources/' | relative_url }}"{% if page.url == '/resources/' %} aria-current="page"{% elsif page.url contains '/resources/' %} aria-current="location"{% endif %}>Resources</a>
         <a href="{{ '/photos/' | relative_url }}"{% if page.url == '/photos/' %} aria-current="page"{% endif %}>Photos</a>
       </div>
       {% if p.cv_pdf %}

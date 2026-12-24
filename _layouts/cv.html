@@ -63,7 +63,7 @@ layout: default
         <article class="edu__item">
           <div class="meta">{{ e.dates }}</div>
           <h3>{{ e.school }}</h3>
-          <p class="muted">{{ e.place }}{% if e.gpa %} · GPA {{ e.gpa }}{% endif %}</p>
+          <p class="muted">{{ e.place }}</p>
           <ul class="plain">
             {%- for d in e.degrees %}<li>{{ d | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>{% endfor -%}
           </ul>
@@ -128,6 +128,7 @@ layout: default
       <div class="filters" role="group" aria-label="Filter presentations">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="oral" aria-pressed="false">Oral</button>
+        <button type="button" data-filter="panel" aria-pressed="false">Panel</button>
         <button type="button" data-filter="poster" aria-pressed="false">Poster</button>
         <button type="button" data-filter="award" aria-pressed="false">Awarded</button>
       </div>
