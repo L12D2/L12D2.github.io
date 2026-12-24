@@ -1,103 +1,63 @@
-<!doctype html>
+---
+layout: default
+---
 {%- assign p = site.data.profile -%}
 {%- comment -%} Bold every spelling of my name listed in _config.yml → `me` {%- endcomment -%}
 {%- capture me_html -%}<strong class="me">{{ site.me }}</strong>{%- endcapture -%}
 {%- assign me_full = site.me_alt | default: "@@none@@" -%}
 {%- capture me_full_html -%}<strong class="me">{{ me_full }}</strong>{%- endcapture -%}
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ p.name }} · {{ p.role }}</title>
-  <meta name="description" content="{{ site.description }}">
-  <meta property="og:title" content="{{ p.name }}">
-  <meta property="og:description" content="{{ site.description }}">
-  <meta property="og:type" content="profile">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%236EA0B1'/><path d='M7 18c4-5 8 3 12-2s5-3 6-2' stroke='%239F5D35' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
-<body>
-
-<!-- ═══════════════ HERO ═══════════════ -->
-<header class="hero">
-  <canvas class="hero__flow" aria-hidden="true"></canvas>
-  <div class="hero__inner">
-    <div class="hero__top">
-    <div class="hero__text">
-    <p class="hero__eyebrow">{{ p.role }} · {{ p.affiliation }}</p>
-    <h1 class="hero__name">{{ p.name }}</h1>
-    <ul class="hero__badges">
-      {%- for d in p.distinctions %}<li>{{ d }}</li>{% endfor -%}
-    </ul>
-    <nav class="hero__links" aria-label="Profiles">
-      <a href="mailto:{{ p.email }}" class="social-btn social-btn--primary">{% include icon.html name="email" %}{{ p.email }}</a>
-      {%- for l in p.links %}
-      <a href="{{ l.url }}" class="social-btn" target="_blank" rel="noopener">{% include icon.html name=l.label %}{{ l.label }}</a>
-      {%- endfor %}
-      <a href="{{ '/photos/' | relative_url }}" class="social-btn">{% include icon.html name="photos" %}Photos</a>
-      {%- if p.cv_pdf %}
-      <a href="{{ p.cv_pdf | relative_url }}" class="social-btn">{% include icon.html name="pdf" %}CV (PDF)</a>
-      {%- endif %}
-    </nav>
-    </div>
-    {%- if p.portrait %}
-    <figure class="hero__portrait"><img src="{{ p.portrait | relative_url }}" alt="Portrait of {{ p.name }}"></figure>
-    {%- endif %}
-    </div>
-
-    {%- assign grant_total = 0 -%}
-    {%- for g in site.data.grants -%}
-      {%- assign amt = g.amount | remove: "$" | remove: "," | plus: 0 -%}
-      {%- assign grant_total = grant_total | plus: amt -%}
-    {%- endfor -%}
-    {%- assign k = grant_total | divided_by: 1000 -%}
-    <dl class="hero__stats">
-      <div><dt>Papers</dt><dd>{{ site.data.publications.size }}</dd></div>
-      <div><dt>Presentations</dt><dd>{{ site.data.presentations.size }}</dd></div>
-      <div><dt>Research funding</dt><dd>${{ k }}k</dd></div>
-      <div><dt>Honors &amp; awards</dt><dd>{{ site.data.honors.size }}</dd></div>
-    </dl>
-  </div>
-</header>
 
 <div class="page">
-  <!-- ═══════════════ SIDE NAV ═══════════════ -->
-  <aside class="toc" aria-label="Sections">
-    <nav>
-      <a href="#about">About</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#publications">Publications</a>
-      <a href="#presentations">Presentations</a>
-      <a href="#funding">Funding</a>
-      <a href="#honors">Honors</a>
-      <a href="#service">Leadership &amp; Service</a>
-      <a href="#more">Skills &amp; More</a>
-      <a href="{{ '/posters/' | relative_url }}">Posters</a>
-      <a href="{{ '/resources/' | relative_url }}">Resources</a>
-      <a href="{{ '/photos/' | relative_url }}">Photos</a>
-    </nav>
+  <aside class="profile" aria-label="Profile">
+    {% if p.portrait %}
+    <img class="profile__portrait" src="{{ p.portrait | relative_url }}" alt="Portrait of {{ p.name }}">
+    {% endif %}
+    <div>
+      <h1>{{ p.name }}</h1>
+      <p>{{ p.role }}</p>
+      <p>{{ p.affiliation }}</p>
+      <p class="muted">{{ p.location }}</p>
+    </div>
+    <ul class="profile__links">
+      <li><a href="mailto:{{ p.email }}">{% include icon.html name="email" %}{{ p.email }}</a></li>
+      {% for l in p.links %}
+      <li><a href="{{ l.url | escape }}" target="_blank" rel="noopener">{% include icon.html name=l.label %}{{ l.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <ul class="profile__distinctions">
+      {% for d in p.distinctions %}<li>{{ d }}</li>{% endfor %}
+    </ul>
   </aside>
 
   <main>
-    <!-- ABOUT -->
     <section id="about" class="section">
-      <h2 class="section__title"><span>01</span>About</h2>
+      <h2 class="section__title">About</h2>
       <p class="lede">{{ p.bio | strip }}</p>
       <h3 class="sub">Research interests</h3>
       <ul class="interests">
-        {%- for i in p.research_interests %}
+        {% for i in p.research_interests %}
         <li>{{ i | markdownify | remove: '<p>' | remove: '</p>' | strip }}</li>
-        {%- endfor %}
+        {% endfor %}
       </ul>
+      <div class="skyline">
+        <canvas class="hero__flow" aria-hidden="true"></canvas>
+      </div>
+      {% assign grant_total = 0 %}
+      {% for g in site.data.grants %}
+        {% assign amt = g.amount | remove: "$" | remove: "," | plus: 0 %}
+        {% assign grant_total = grant_total | plus: amt %}
+      {% endfor %}
+      <dl class="stats">
+        <div><dt>Papers</dt><dd>{{ site.data.publications.size }}</dd></div>
+        <div><dt>Presentations</dt><dd>{{ site.data.presentations.size }}</dd></div>
+        <div><dt>Total funding</dt><dd>${{ grant_total | divided_by: 1000 }},{{ grant_total | prepend: '00' | slice: -3, 3 }}</dd></div>
+        <div><dt>Honors &amp; awards</dt><dd>{{ site.data.honors.size }}</dd></div>
+      </dl>
     </section>
 
     <!-- EDUCATION -->
     <section id="education" class="section">
-      <h2 class="section__title"><span>02</span>Education</h2>
+      <h2 class="section__title">Education</h2>
       <div class="edu">
         {%- for e in site.data.education %}{% unless e.abroad %}
         <article class="edu__item">
@@ -119,59 +79,52 @@
       </ul>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section id="experience" class="section">
-      <h2 class="section__title"><span>03</span>Experience</h2>
-      <ol class="timeline">
-        {%- for x in site.data.experience %}
-        <li class="timeline__item">
-          <div class="meta">{{ x.dates }}</div>
-          <h3>{{ x.title }}</h3>
-          <p class="org">{{ x.org }}{% if x.unit %} · {{ x.unit }}{% endif %}</p>
-          {%- if x.tags %}<p class="tags">{% for t in x.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
-          <ul>
-            {%- for h in x.highlights %}<li>{{ h }}</li>{% endfor -%}
-          </ul>
-          {%- if x.details %}
-          <details>
-            <summary>More</summary>
-            <ul>{% for d in x.details %}<li>{{ d }}</li>{% endfor %}</ul>
-          </details>
-          {%- endif %}
-        </li>
-        {%- endfor %}
-      </ol>
-    </section>
-
     <!-- PUBLICATIONS -->
     <section id="publications" class="section">
-      <h2 class="section__title"><span>04</span>Publications</h2>
-      <ol class="pubs">
-        {%- for pub in site.data.publications %}
-        <li class="pub">
-          <div class="pub__year">{{ pub.year }}</div>
-          <div>
-            <p class="pub__kind">
-              {%- case pub.type -%}
-                {%- when "article" -%}Journal article
-                {%- when "software" -%}Software
-                {%- when "case-study" -%}Case study
-                {%- else -%}{{ pub.type }}
-              {%- endcase -%}
-              {%- if pub.lead %} <span class="pill">Lead author</span>{% endif -%}
-            </p>
-            <h3 class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
-            <p class="authors">{{ pub.authors | replace: me_full, "@@ME2@@" | replace: site.me, me_html | replace: "@@ME2@@", me_full_html }}</p>
-            <p class="venue">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-          </div>
-        </li>
-        {%- endfor %}
-      </ol>
+      <h2 class="section__title">Publications</h2>
+      {% assign types = "article,case-study,software" | split: "," %}
+      {% for type in types %}
+        {% assign entries = site.data.publications | where: "type", type %}
+        {% if entries.size == 0 %}{% continue %}{% endif %}
+        <h3 class="sub">
+          {%- case type -%}
+            {%- when "article" -%}Journal articles
+            {%- when "case-study" -%}Non-peer-reviewed publications
+            {%- when "software" -%}Software
+          {%- endcase -%}
+        </h3>
+        <ol class="pubs">
+          {% for pub in entries %}
+          <li class="pub{% if pub.preview and pub.pdf %} pub--preview{% endif %}">
+            <div class="pub__year">{{ pub.year }}</div>
+            <div>
+              {% if pub.lead %}<span class="pill">Lead author</span>{% endif %}
+              <h4 class="pub__title">{% if pub.url %}<a href="{{ pub.url }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h4>
+              <p class="authors">{{ pub.authors | replace: me_full, "@@ME2@@" | replace: site.me, me_html | replace: "@@ME2@@", me_full_html }}</p>
+              <p class="venue">{{ pub.venue | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+              {% if pub.pdf %}
+              <div class="pub__links">
+                <a href="{{ pub.url }}" target="_blank" rel="noopener">Read case study ↗</a>
+                <a href="{{ pub.pdf }}" target="_blank" rel="noopener">PDF handout ↗</a>
+              </div>
+              {% elsif pub.type == "software" %}
+              <a class="small" href="{{ pub.url }}" target="_blank" rel="noopener">DOI {{ pub.url | remove: 'https://doi.org/' }} ↗</a>
+              {% endif %}
+            </div>
+            {% if pub.preview and pub.pdf %}
+            <a class="pub__preview" href="{{ pub.pdf }}" target="_blank" rel="noopener" aria-label="Open PDF handout for {{ pub.title | escape }}">
+              <img src="{{ pub.preview | relative_url }}" alt="" loading="lazy">
+            </a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+      {% endfor %}
     </section>
 
     <!-- PRESENTATIONS -->
     <section id="presentations" class="section">
-      <h2 class="section__title"><span>05</span>Conferences &amp; Presentations</h2>
+      <h2 class="section__title">Conferences &amp; Presentations</h2>
       <div class="filters" role="group" aria-label="Filter presentations">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="oral" aria-pressed="false">Oral</button>
@@ -189,6 +142,7 @@
               <span class="fmt fmt--{{ t.format }}">{{ t.format | capitalize }}</span>
               {% if t.presenter == false %}<span class="fmt">Co-author</span>{% endif %}
               {{ t.event }} · {{ t.place }}
+              {% if t.poster %}<a href="{{ t.poster | relative_url }}" target="_blank" rel="noopener">View poster (PDF)</a>{% endif %}
             </p>
           </div>
         </li>
@@ -204,14 +158,14 @@
 
     <!-- FUNDING -->
     <section id="funding" class="section">
-      <h2 class="section__title"><span>06</span>Grants &amp; Awarded Proposals</h2>
+      <h2 class="section__title">Fellowships &amp; Grants</h2>
       <ul class="grants">
         {%- for g in site.data.grants %}
         <li>
           <div class="grants__amt">{{ g.amount }}</div>
           <div>
             <h3>{{ g.name }}</h3>
-            <p class="muted small">{{ g.purpose }}</p>
+            {% if g.purpose %}<p class="muted small">{{ g.purpose }}</p>{% endif %}
           </div>
           <div class="meta">{{ g.year }}</div>
         </li>
@@ -221,7 +175,7 @@
 
     <!-- HONORS -->
     <section id="honors" class="section">
-      <h2 class="section__title"><span>07</span>Honors &amp; Awards</h2>
+      <h2 class="section__title">Honors &amp; Awards</h2>
       <div class="featured">
         {%- for h in site.data.honors %}{% if h.featured %}
         <div class="featured__card"><span class="meta">{{ h.year }}</span><strong>{{ h.name }}</strong></div>
@@ -236,7 +190,7 @@
 
     <!-- LEADERSHIP & SERVICE -->
     <section id="service" class="section">
-      <h2 class="section__title"><span>08</span>Leadership &amp; Service</h2>
+      <h2 class="section__title">Leadership &amp; Service</h2>
       {%- assign groups = site.data.service | group_by: "group" -%}
       {%- for grp in groups %}
       <h3 class="sub">{{ grp.name }}</h3>
@@ -265,7 +219,7 @@
 
     <!-- SKILLS, AFFILIATIONS, VOLUNTEER -->
     <section id="more" class="section">
-      <h2 class="section__title"><span>09</span>Skills &amp; More</h2>
+      <h2 class="section__title">Skills &amp; More</h2>
       <h3 class="sub">Technical</h3>
       <p class="chips">{% for s in site.data.skills.technical %}<span>{{ s }}</span>{% endfor %}</p>
       <h3 class="sub">Training &amp; certifications</h3>
@@ -286,7 +240,3 @@
     </footer>
   </main>
 </div>
-
-<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
-</body>
-</html>

@@ -1,41 +1,19 @@
-<!doctype html>
-{%- assign p = site.data.profile -%}
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Photos · {{ p.name }}</title>
-  <meta name="description" content="Photos from {{ p.name }}'s fieldwork, travels, and milestones.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
-<body>
-  <header class="hero hero--small">
-    <div class="hero__inner">
-      <nav class="subnav" aria-label="Pages">
-        <a href="{{ '/' | relative_url }}">← {{ p.name }}</a>
-        <a href="{{ '/posters/' | relative_url }}">Posters</a>
-        <a href="{{ '/resources/' | relative_url }}">Resources</a>
-        <a href="{{ '/photos/' | relative_url }}" aria-current="page">Photos</a>
-      </nav>
-      <h1 class="hero__name">Photos</h1>
-    </div>
-  </header>
-
-  <main class="gallery">
+---
+layout: default
+---
+  <main class="subpage">
+    <h1 class="section__title">{{ page.title }}</h1>
+    <div class="gallery">
     {%- for photo in site.data.photos %}
     <figure>
       <a href="{{ '/assets/photos/' | append: photo.file | relative_url }}" target="_blank" rel="noopener">
-        <img src="{{ '/assets/photos/' | append: photo.file | relative_url }}" alt="{{ photo.caption }}" loading="lazy">
+        <img src="{{ '/assets/photos/' | append: photo.file | relative_url }}" alt="{{ photo.alt | default: photo.caption | escape }}" loading="lazy">
       </a>
       <figcaption>
-        <span>{{ photo.caption }}</span>
+        <span>{{ photo.caption | escape }}</span>
         {% if photo.date %}<span class="meta">{{ photo.date }}</span>{% endif %}
       </figcaption>
     </figure>
     {%- endfor %}
+    </div>
   </main>
-</body>
-</html>

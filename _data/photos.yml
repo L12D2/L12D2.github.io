@@ -1,5 +1,22 @@
 # PHOTOS — newest first. Put image files in assets/photos/
-# Captions are drafts — rewrite them in your own words!
+
+- file: pier-39-sea-lions.jpeg
+  alt: California sea lions resting together on a wooden dock at Pier 39 in San Francisco.
+  caption: >-
+    Pier 39 in San Francisco did not always have the sea lion population present today.
+    Sea lions began gathering here in large numbers in the months after the magnitude
+    6.9 Loma Prieta earthquake in 1989!
+  date: December 2026
+
+- file: salt-lake-city-inversion.jpeg
+  alt: A layer of brown haze over Salt Lake City below snow-dusted mountains and a clear blue sky.
+  caption: >-
+    Capping inversions (a layer of stable air where cold air at the surface cannot mix
+    out with warmer air aloft. Recall first principles! Cold air is more dense and thus
+    sinks!) are especially prevalent in Salt Lake City, Utah. Here, the brown layer is
+    a result of pollution across the city trapped within the early-morning planetary
+    boundary layer. Sometimes, these capping inversions can last for days!
+  date: November 2026
 
 - file: pyrenees-lake.jpeg
   caption: An alpine lake in the Pyrenees near Andorra

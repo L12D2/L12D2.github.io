@@ -25,12 +25,11 @@ bio: >
   communicating climate uncertainty to the decision makers who rely on it.
 
 research_interests:
-  - "**Atmospheric chemistry and aerosol composition** in urban areas"
-  - "**Economic impacts** of meteorological and climatological factors (e.g. aviation and agriculture)"
-  - "**Coupled atmosphere–ocean feedbacks** such as the El Niño–Southern Oscillation (ENSO)"
-  - "**High-resolution, convection-permitting modeling** for operational pollution and weather forecasting"
-  - "Understanding the **impacts of climate change** on societies"
-  - "**Enhancing teaching methods** and educational quality in STEM"
+  - Urban atmospheric chemistry
+  - Air-quality prediction with physics-guided machine learning
+  - Model evaluation against observations
+  - Climate impacts on cities
+  - STEM education
 
 links:
   - label: Google Scholar
@@ -39,11 +38,10 @@ links:
     url: https://github.com/L12D2
   - label: LinkedIn
     url: https://www.linkedin.com/in/liamthom
-    
-# cv_pdf: /assets/Thompson_CV.pdf   (leave blank to hide the button)
-cv_pdf: /assets/month_year_cv_lt.pdf
-# Photo shown in the header (leave blank to hide)
+
+cv_pdf: /assets/liamThompson_CV.pdf
+# Profile photo (leave blank to hide)
 portrait: /assets/photos/portrait.jpg
 
 # Month/Year shown in the footer as "last updated"
-updated: September 2026
+updated: December 2026

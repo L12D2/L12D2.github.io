@@ -5,9 +5,8 @@ You never need to touch HTML or CSS to change what the site says.
 
 | To change…                   | Edit this file              |
 |------------------------------|-----------------------------|
-| Name, bio, links, badges     | `_data/profile.yml`         |
+| Name, bio, links, interests, distinctions | `_data/profile.yml` |
 | Degrees                      | `_data/education.yml`       |
-| Jobs & internships           | `_data/experience.yml`      |
 | Papers                       | `_data/publications.yml`    |
 | Talks & posters              | `_data/presentations.yml`   |
 | Grants                       | `_data/grants.yml`          |

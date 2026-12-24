@@ -5,6 +5,31 @@
 # poster:  /assets/posters/file.pdf          → the poster PDF (Posters page)
 # preview: /assets/posters/previews/file.jpg → an image of it (shown as the preview)
 
+- authors: Bostedt, N., Kamal, M., Jeffries, I., Grant, R., Thompson, L., Aurit, L., Stapleton, K., Krautbauer, M., Muniz, J., Rather, M., & Boyd, K.
+  date: January 2027
+  title: "Empowerment through Education: The Next Generation of Meteorologists"
+  event: American Meteorological Society Annual Meeting, Presidential Session
+  place: Denver, Colorado
+  format: oral
+  presenter: false
+
+- authors: Acdan, J., Pfister, G., Gaubert, B., Thompson, L., Emmons, L., & Barsanti, K.
+  date: January 2027
+  title: Impacts of Diurnal Anthropogenic Emissions and Meteorological Nudging on Model-Simulated Vertical Column Densities of Ozone Precursors Using MUSICAv0
+  event: American Meteorological Society Annual Meeting
+  place: Denver, Colorado
+  format: oral
+  presenter: false
+
+- authors: Thompson, L., Gaubert, B., Acdan, J., Emmons, L., Schwantes, B., Baker, B., Lichtig, P., Tang, W., Hao, P., & Eroglu, O.
+  date: December 2026
+  title: A Generalized Framework for the Evaluation and Comparison of Atmospheric Chemistry Models with Observations
+  event: American Geophysical Union Annual Meeting
+  place: San Francisco, California
+  format: poster
+  poster: /assets/posters/mm_agu_conf_poster_11182026.pdf
+  preview: /assets/posters/previews/mm_agu_conf_poster_11182026.jpg
+
 - authors: Thompson, L., Gaubert, B., Eroglu, O., & MELODIES MONET Development Team
   date: July 2026
   title: A Generalized Framework for the Evaluation and Comparison of Atmospheric Chemistry Models with Observations
@@ -83,6 +108,13 @@
   poster: /assets/posters/mm_cs_poster.pdf
   preview: /assets/posters/previews/mm_cs_poster.jpg
 
+- authors: Thompson, L.
+  date: December 2025
+  title: "University in America: The University of Oklahoma"
+  event: Presentation to Taiwanese high school students
+  place: Taipei, Taiwan
+  format: oral
+
 - authors: Thompson, L., Schwantes, R., Bruckner, M., Lichtig, P., Hsu, C., & McDonald, B.
   date: October 2025
   title: An Open-Source Model Evaluation of the Unified Forecast System with Chemistry
@@ -141,13 +173,6 @@
   award: true
   poster: /assets/posters/web_ams2025_conus404_poster.pdf
   preview: /assets/posters/previews/web_ams2025_conus404_poster.jpg
-
-- authors: Thompson, L.
-  date: December 2025
-  title: "University in America: The University of Oklahoma"
-  event: Presentation to Taiwanese high school students
-  place: Taipei, Taiwan
-  format: oral
 
 - authors: Thompson, L., & Wang, C.
   date: December 2024

@@ -2,6 +2,7 @@
 # Your name is bolded automatically (see `me` in _config.yml).
 # type: article | software | case-study
 # lead: true  → marks you as lead author
+# pdf: official handout URL, preview: local thumbnail of its first page
 
 - authors: Thompson, L., Wang, C., & Lu, M.
   year: 2026
@@ -37,31 +38,39 @@
 - authors: Thompson, L. C., & Moeser, C. D.
   year: 2024
   title: The Effects of Wildfire on Snow Water Resources Under Multiple Climate Conditions
-  venue: Conservation and Adaptation Resources Toolbox (CART)
+  venue: Conservation and Adaptation Resources Toolbox (CART), U.S. Fish & Wildlife Service
   url: https://www.fws.gov/project/effects-wildfire-snow-water-resources-under-multiple-climate-conditions
+  pdf: https://www.fws.gov/sites/default/files/documents/2024-11/effects-of-wildfire-on-snow-water-resources-handout-1.pdf
+  preview: /assets/publications/previews/wildfire-snow.jpg
   type: case-study
   lead: true
 
 - authors: Thompson, L. C.
   year: 2024
   title: Using Regional Soil Moisture to Map Wildfire Probability in the Rio Grande and Red River Watersheds
-  venue: Conservation and Adaptation Resources Toolbox (CART)
+  venue: Conservation and Adaptation Resources Toolbox (CART), U.S. Fish & Wildlife Service
   url: https://www.fws.gov/project/using-regional-soil-moisture-map-wildfire-probability
+  pdf: https://www.fws.gov/sites/default/files/documents/2024-11/using-regional-soil-moisture-to-map-wildfire-probability-in-the-rio-grande-and-red-river-watersheds-1.pdf
+  preview: /assets/publications/previews/soil-moisture.jpg
   type: case-study
   lead: true
 
 - authors: Thompson, L. C., Léger, A., & Jewell, K.
   year: 2024
   title: Wood for Life, a Collaborative Partnership to Provide Wood to the Navajo Nation and Hopi Tribe
-  venue: Conservation and Adaptation Resources Toolbox (CART)
-  url: https://arcg.is/0bX4PD
+  venue: Conservation and Adaptation Resources Toolbox (CART), U.S. Fish & Wildlife Service
+  url: https://www.fws.gov/project/wood-life-collaborative-partnership
+  pdf: https://www.fws.gov/sites/default/files/documents/2024-10/wood-for-life-a-collaborative-partnership-to-provide-wood-to-the-navajo-nation-and-hopi-tribe-2.pdf
+  preview: /assets/publications/previews/wood-for-life.jpg
   type: case-study
   lead: true
 
 - authors: Thompson, L. C.
   year: 2023
   title: Rivercane Recovery to Support Tribal Cultural Practices
-  venue: Conservation and Adaptation Resources Toolbox (CART)
-  url: https://arcg.is/10Omvi
+  venue: Conservation and Adaptation Resources Toolbox (CART), U.S. Fish & Wildlife Service
+  url: https://www.fws.gov/project/rivercane-recovery-tribal-practices
+  pdf: https://www.fws.gov/sites/default/files/documents/2024-12/rivercane-recovery-to-support-tribal-cultural-practices-feb152024-1.pdf
+  preview: /assets/publications/previews/rivercane.jpg
   type: case-study
   lead: true

@@ -1,19 +1,57 @@
 // Small enhancements. The page is fully readable without this file.
 document.documentElement.classList.add('js');
 
-/* ── 1. Hero: NOx + VOC plume → ozone, on an MPAS-style mesh ─────
+/* Keep the CV visible when the section links collapse into a menu. */
+(function navigation() {
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.getElementById('site-links');
+  const close = () => toggle.setAttribute('aria-expanded', 'false');
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      close();
+      toggle.focus();
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (event.target !== toggle && !links.contains(event.target)) close();
+  });
+
+  const sections = [...document.querySelectorAll('main .section')];
+  if (!sections.length) return;
+  const tabs = [...links.querySelectorAll('a[href*="#"]')];
+  let current;
+  function highlight() {
+    const section = sections.filter(item => item.getBoundingClientRect().top <= 120).pop() || sections[0];
+    if (section === current) return;
+    current = section;
+    for (const tab of tabs) {
+      if (tab.hash === '#' + section.id) tab.setAttribute('aria-current', 'location');
+      else tab.removeAttribute('aria-current');
+    }
+  }
+  highlight();
+  addEventListener('scroll', highlight, { passive: true });
+  addEventListener('resize', highlight);
+})();
+
+/* ── Skyline: NOx + VOC plume → ozone, on an MPAS-style mesh ─────
    Smokestacks and cars emit NOx and VOC. The wind carries the plume
    across a hexagonal mesh (like an unstructured model grid), mixing
    it up to the top of the boundary layer. Where sunlight is strong,
    NOx and VOC sharing a cell react to form ozone (O₃).
    Each cell tints by the concentration passing through it.
-   Move the mouse up/down over the header to shift the wind.
+   Move the mouse up/down over the skyline to shift the wind.
 
    Tweak these to change the look ↓                                   */
 const PLUME = {
   stacks: [0.07, 0.19, 0.34],     // smokestack positions (fraction of width)
   sun: { x: 0.6, y: 0.13 },       // sun position (fraction of width/height)
-  // The boundary-layer top is the black line above the stats (.hero__stats)
   windSpeed: 0.95,                // pixels per frame
   hexSize: 13,                    // mesh cell radius in pixels (smaller = finer mesh)
   meshLine: 1.4,                  // mesh line thickness
@@ -113,18 +151,12 @@ const PLUME = {
     for (let x = 0; x < w; x += 22) s.fillRect(x, base + ROAD / 2 - 0.5, 11, 1);
   }
 
-  // Boundary-layer top = the black line above the stats
-  function measureBoundaryLayer() {
-    const stats = hero.querySelector('.hero__stats');
-    blTop = stats ? stats.getBoundingClientRect().top - canvas.getBoundingClientRect().top : h * 0.3;
-  }
-
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     w = canvas.clientWidth; h = canvas.clientHeight;
     canvas.width = w * dpr; canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    measureBoundaryLayer();
+    blTop = h * 0.12;
     particles = []; flashes = []; cells = new Map();
     const palette = ['#ffffff', '#111111', '#9DD431', '#2b6577', '#e8e2d6', '#c0392b'];
     cars = Array.from({ length: Math.max(3, Math.round(w * PLUME.cars)) }, (_, i) => {
@@ -133,6 +165,7 @@ const PLUME = {
                y: h - ROAD + (dir > 0 ? ROAD * 0.72 : ROAD * 0.28), color: palette[i % palette.length] };
     });
     buildStatic();
+    if (still) { for (let i = 0; i < 1400; i++) step(); draw(); }
   }
 
   // ── Emission ──
@@ -284,49 +317,19 @@ const PLUME = {
 
   resize();
   addEventListener('resize', () => { clearTimeout(resize.t); resize.t = setTimeout(resize, 150); });
-  document.fonts?.ready.then(measureBoundaryLayer);   // the line can move once the font loads
   hero.addEventListener('pointermove', e => {
     const rect = hero.getBoundingClientRect();
     windTarget = ((e.clientY - rect.top) / rect.height - 0.6) * 0.9;   // steer the wind
   });
   hero.addEventListener('pointerleave', () => { windTarget = -0.1; });
 
-  if (still) { for (let i = 0; i < 1400; i++) step(); draw(); return; }  // one still frame
+  if (still) return;
   for (let i = 0; i < 900; i++) step();                                   // start with a developed plume
   new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe(canvas);
   loop();
 })();
 
-/* ── 2. Highlight the current section in the side nav ────────── */
-(function scrollSpy() {
-  const links = [...document.querySelectorAll('.toc nav a')];
-  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => a.classList.remove('is-active'));
-      const a = map.get(e.target.id);
-      if (a) { a.classList.add('is-active'); a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
-    });
-  }, { rootMargin: '-35% 0px -60% 0px' });
-  document.querySelectorAll('main .section').forEach(s => obs.observe(s));
-})();
-
-/* ── 3. Fade sections in as they scroll into view ───────────── */
-(function reveal() {
-  const els = document.querySelectorAll('.section > *:not(.section__title), .section__title');
-  els.forEach(el => el.classList.add('reveal'));
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); obs.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  els.forEach(el => {
-    // Anything already above the fold (e.g. arriving via a #link) shows immediately
-    if (el.getBoundingClientRect().top < innerHeight) el.classList.add('is-in');
-    else obs.observe(el);
-  });
-})();
-
-/* ── 4. Presentation filters + "show all" ───────────────────── */
+/* ── Presentation filters + "show all" ───────────────────── */
 (function talks() {
   const list = document.querySelector('.talks');
   if (!list) return;
@@ -353,6 +356,3 @@ const PLUME = {
   more.addEventListener('click', () => { expanded = true; render(); });
   render();
 })();
-
-/* ── 6. "Back to top" ───────────────────────────────────────── */
-document.querySelector('.to-top')?.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0 }); });
